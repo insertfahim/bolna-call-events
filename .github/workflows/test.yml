@@ -1,0 +1,14 @@
+name: Integration tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --wait
+      - run: docker compose run --rm --build tests
+      - if: failure()
+        run: docker compose logs
