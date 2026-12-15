@@ -1,6 +1,6 @@
 # Call status webhooks
 
-[![Integration tests](https://github.com/insertfahim/bolna-call-events/actions/workflows/test.yml/badge.svg)](https://github.com/insertfahim/bolna-call-events/actions/workflows/test.yml)
+[Integration tests](test_calls.py) · [Database schema](schema.sql) · [CI workflow](.github/workflows/test.yml)
 
 A FastAPI service backed by PostgreSQL 17. If a provider sends `completed`, then a delayed `in-progress`, then retries `completed`, the call stays **completed** and the database holds two events.
 
